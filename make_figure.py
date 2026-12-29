@@ -17,8 +17,8 @@ w = np.linspace(1.5, 3.5, 801)
 for i, (p, (c, l)) in enumerate(zip(runs("rubrene"), STYLE)):
     E, f = lines(p); s = sum(a * np.exp(-(w - e)**2 / 2 / BROADENING**2) / BROADENING / np.sqrt(2 * np.pi) for e, a in zip(E, f))
     ax[0].plot(w, s, color=c, lw=[1.4, 3.4, 1.4][i], ls=["-", "-", "--"][i], zorder=[3, 2, 4][i], label=l)
-ax[0].set(xlabel="Excitation energy (eV)", ylabel="Absorption of rubrene (1/eV)", xlim=(1.5, 3.5)); ax[0].xaxis.set_major_locator(MultipleLocator(1)); ax[0].xaxis.set_minor_locator(MultipleLocator(0.1)); ax[0].yaxis.set_major_locator(MultipleLocator(1)); ax[0].yaxis.set_minor_locator(MultipleLocator(0.1)); ax[0].set_ylim(0, 1.2)
-for a, key, scale, label in ((ax[1], "tddfpt", 1, "Run time of the TDDFT part (s)"), (ax[2], "mem", 1/1024, "Memory per MPI process (GiB)")):
+ax[0].set(xlabel="Excitation energy (eV)", ylabel="Absorption of rubrene,\noscillator strength per eV", xlim=(1.5, 3.5)); ax[0].xaxis.set_major_locator(MultipleLocator(1)); ax[0].xaxis.set_minor_locator(MultipleLocator(0.1)); ax[0].yaxis.set_major_locator(MultipleLocator(1)); ax[0].yaxis.set_minor_locator(MultipleLocator(0.1)); ax[0].set_ylim(0, 1.2)
+for a, key, scale, label in ((ax[1], "tddfpt", 1, "Run time of the TDDFT part (s)"), (ax[2], "mem", 1/1024, "Peak memory per MPI process (GiB)")):
     for k, (c, l) in enumerate(STYLE):
         a.bar(np.arange(4) + 0.27 * (k - 1), [read(runs(d)[k])[key] * scale for d, n in DYES], 0.25, color=c)
     a.set_xticks(range(4), [f"{d.capitalize() if d[0].islower() else d}\n({n} atoms)" for d, n in DYES], fontsize=7.5); a.set(ylabel=label)

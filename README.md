@@ -8,11 +8,11 @@ Naphthalene, indigo, Nile red and rubrene, not periodic, PBE0, TZVP-MOLOPT basis
 
 ![Spectrum of rubrene, run time and memory of the four dyes](full_tddft_ri_rs.png)
 
-(a) Absorption of rubrene: oscillator strengths broadened with Gaussians of 0.1 eV standard deviation. (b) Run time of the TDDFT part (routine `tddfpt` in the timing report). (c) Largest memory of one MPI process.
+(a) Absorption of rubrene: oscillator strengths broadened with Gaussians of 0.1 eV standard deviation. (b) Run time of the TDDFT part (routine `tddfpt` in the timing report). (c) Peak memory of one MPI process over the whole calculation, largest value of all processes.
 
 - `dyes/<dye>/four_centre` and `dyes/<dye>/ri_rs`: full TDDFT with the pull request. The excitation energies with the two kinds of exchange integrals differ by less than 1 meV for all ten states of all four dyes.
 - `tamm_dancoff_before_after`: Tamm-Dancoff calculations with four-centre integrals, each twice with the CP2K master before the pull request and twice with the pull request. Excitation energies are the same; run time and memory agree within 1 %.
-- `run_times.txt`: run times in seconds, memory in MB and the lowest three excitation energies in eV of all these runs (`collect.py`).
+- `run_times.txt`: run times in seconds, memory in MiB and the lowest three excitation energies in eV of all these runs (`collect.py`).
 
 ## Comparison with PySCF
 

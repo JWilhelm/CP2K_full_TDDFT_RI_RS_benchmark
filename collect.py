@@ -10,6 +10,6 @@ def read(p):
 if __name__=="__main__":
     for d in ("dyes/*/*","tamm_dancoff_before_after/*","parallel_scaling/*"):
         for p in sorted(glob.glob(d+"/run.out")):
-            r=read(p); print(f"{os.path.dirname(p):58s} wall {r['wall']} tddfpt {r['tddfpt']} solver {r['solver']} hfx {r['hfx']} MB {r['mem']} it {r['it']} E {r['E'][:3]}")
+            r=read(p); print(f"{os.path.dirname(p):58s} wall {r['wall']} tddfpt {r['tddfpt']} solver {r['solver']} hfx {r['hfx']} MiB {r['mem']} it {r['it']} E {r['E'][:3]}")
     for m in ("naphthalene","indigo","nile_red","rubrene"):
         a=read(f"dyes/{m}/four_centre/run.out")['E']; b=read(f"dyes/{m}/ri_rs/run.out")['E']; print(m,"RI-RS - four-centre meV",[round(1000*(y-x),2) for x,y in zip(a,b)])
