@@ -18,13 +18,13 @@
  DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
 
 
-  **** **** ******  **  PROGRAM STARTED AT               2026-12-29 15:20:34.061
- ***** ** ***  *** **   PROGRAM STARTED ON                                login4
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-30 00:48:31.749
+ ***** ** ***  *** **   PROGRAM STARTED ON                                login3
  **    ****   ******    PROGRAM STARTED BY                              eprop2d1
- ***** **    ** ** **   PROGRAM PROCESS ID                               3741286
+ ***** **    ** ** **   PROGRAM PROCESS ID                               3326757
   **** **  *******  **  PROGRAM STARTED IN /scratch/hpc-prf-dyncrys/eprop2d1_Jan
-                                           /95_rirs_tddft_timings/pull_request/p
-                                           yscf_comparison/runs/NH2_HSE06/admm_r
+                                           /95_rirs_tddft_timings/pull_request/r
+                                           ound9/pyscf_n11/runs/NH2_HSE06/admm_r
                                            i_rs_full
 
  CP2K| version string:                 CP2K version 2026.2 (Development Version)
@@ -32,13 +32,14 @@
  CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
  CP2K|            nblas libwignernj
  CP2K| is freely available from                            https://www.cp2k.org/
- CP2K| Program compiled at                                   2026-12-29 14:43:30
- CP2K| Program compiled on                                                login3
+ CP2K| Program compiled at                                   2026-12-29 22:54:15
+ CP2K| Program compiled on                                                login6
  CP2K| Program compiled with                                  GCC version 14.3.0
  CP2K| Program compiled for                                               x86_64
- CP2K| Program compiled in                                /tmp/eprop2d1_build_pr
+ CP2K| Program compiled in                               /tmp/eprop2d1_build_n11
  CP2K| Program executable     /scratch/hpc-prf-dyncrys/eprop2d1_Jan/95_rirs_tddf
- CP2K|                        t_timings/pull_request/round5/runtime_pr/cp2k.psmp
+ CP2K|                        t_timings/pull_request/round9/runtime_n11/cp2k.psm
+ CP2K|                        p
  CP2K| Data directory path    /scratch/hpc-prf-dyncrys/eprop2d1_Jan/95_rirs_tddf
  CP2K|                        t_timings/pull_request/source/data
  CP2K| Input file name                                                   run.inp
@@ -71,13 +72,13 @@
 
  MEMORY| system memory details [Kb]
  MEMORY|                        rank 0           min           max       average
- MEMORY| MemTotal            526933628     526933628     526933628     526933628
- MEMORY| MemFree             275130324     275130324     275130324     275130324
- MEMORY| Buffers                    32            32            32            32
- MEMORY| Cached               46166992      46166992      46166992      46166992
- MEMORY| Slab                 36976468      36976468      36976468      36976468
- MEMORY| SReclaimable         31276772      31276772      31276772      31276772
- MEMORY| MemLikelyFree       342295040     342295040     342295040     342295040
+ MEMORY| MemTotal            526935252     526935252     526935252     526935252
+ MEMORY| MemFree             316391688     316391688     316393852     316392770
+ MEMORY| Buffers                  1780          1780          1780          1780
+ MEMORY| Cached               52972928      52972924      52972928      52972926
+ MEMORY| Slab                 36018604      36018604      36018604      36018604
+ MEMORY| SReclaimable         31225012      31225012      31225012      31225012
+ MEMORY| MemLikelyFree       378576536     378576536     378578700     378577618
 
  GLOBAL| FFT backend in use                                                 FFTW
  GLOBAL| FFTW guru interface                                                   T
@@ -790,7 +791,7 @@
  
  Z_lP fit domain (operation count all points/spheres  6.00E-01)          SPHERES
  RI-RS fitting memory estimate per MPI process:
-   Available memory per process (system)                               173.37 GB
+   Available memory per process (system)                               191.90 GB
    Required for Z_lP fit (D_ll'+phi+RHS, single-rank bound)              0.00 GB
    Largest fitting-grid number of grid points:                               276
    Largest dense D_ll' matrix:                                           0.00 GB
@@ -799,7 +800,7 @@
  Computed Z_lP (MPI rank 0) for atom          2 /  2,    Execution time    0.0 s
  Computed Z_lP (all MPI ranks) for all atoms,            Execution time    0.0 s
 
- Z_lP fit: slowest MPI rank 0 took 1.5 times the mean rank time
+ Z_lP fit: slowest MPI rank 0 took 1.4 times the mean rank time
 
  Built RI-RS representation,                             Execution time    0.1 s
  RI-RS HFX: radius of the truncated Coulomb RI metric (Å)                  3.000
@@ -811,41 +812,41 @@
  RI-RS HFX: first exchange build,                        Execution time    0.0 s
  RI-RS HFX: panels Z_p Ṽ Zᵀ kept for the SCF                          0 of     1
  RI-RS HFX: memory of the kept panels per MPI process (GB)                 0.000
-     1 OT CG       0.15E+00    3.8     0.11409554       -10.6394370677 -1.06E+01
-     - OT LS       0.58E+00    1.9                      -10.9130974092
-     2 OT CG       0.58E+00    3.8     0.11595129       -10.7360457755 -9.66E-02
-     - OT LS       0.27E+00    2.0                      -10.6236750348
-     3 OT CG       0.27E+00    3.8     0.03653365       -11.0245968627 -2.89E-01
-     - OT LS       0.28E+00    1.9                      -11.0430531379
-     4 OT CG       0.28E+00    3.8     0.03129313       -11.0430931239 -1.85E-02
-     - OT LS       0.18E+00    1.9                      -11.0539659629
-     5 OT CG       0.18E+00    3.6     0.00991027       -11.0580007728 -1.49E-02
-     - OT LS       0.34E+00    1.9                      -11.0601335874
-     6 OT CG       0.34E+00    3.5     0.00522407       -11.0607168751 -2.72E-03
-     - OT LS       0.34E+00    2.0                      -11.0614730036
-     7 OT CG       0.34E+00    3.9     0.00158711       -11.0614730023 -7.56E-04
-     - OT LS       0.51E+00    1.8                      -11.0615651450
-     8 OT CG       0.51E+00    3.4     0.00062184       -11.0615757381 -1.03E-04
-     - OT LS       0.41E+00    2.0                      -11.0615877135
-     9 OT CG       0.41E+00    4.1     0.00042930       -11.0615884460 -1.27E-05
-     - OT LS       0.21E+00    2.1                      -11.0615886852
-    10 OT CG       0.21E+00    4.1     0.00014532       -11.0615915315 -3.09E-06
-     - OT LS       0.44E+00    2.1                      -11.0615920711
-    11 OT CG       0.44E+00    4.0     0.00006195       -11.0615922782 -7.47E-07
-     - OT LS       0.41E+00    2.1                      -11.0615924048
-    12 OT CG       0.41E+00    3.3     0.00002401       -11.0615924053 -1.27E-07
-     - OT LS       0.33E+00    1.7                      -11.0615924198
-    13 OT CG       0.33E+00    3.2     0.00001143       -11.0615924207 -1.54E-08
-     - OT LS       0.26E+00    1.7                      -11.0615924232
-    14 OT CG       0.26E+00    3.3     0.00000613       -11.0615924234 -2.72E-09
-     - OT LS       0.26E+00    1.7                      -11.0615924242
-    15 OT CG       0.26E+00    3.3     0.00000183       -11.0615924242 -7.86E-10
-     - OT LS       0.42E+00    1.7                      -11.0615924243
-    16 OT CG       0.42E+00    3.2     0.00000052       -11.0615924243 -1.12E-10
-     - OT LS       0.45E+00    1.7                      -11.0615924243
-    17 OT CG       0.45E+00    3.3     0.00000020       -11.0615924243 -9.61E-12
-     - OT LS       0.19E+00    1.7                      -11.0615924243
-    18 OT CG       0.19E+00    3.3     0.00000009       -11.0615924244 -6.22E-13
+     1 OT CG       0.15E+00    4.8     0.11409554       -10.6394370677 -1.06E+01
+     - OT LS       0.58E+00    2.2                      -10.9130974092
+     2 OT CG       0.58E+00    4.8     0.11595129       -10.7360457755 -9.66E-02
+     - OT LS       0.27E+00    2.1                      -10.6236750348
+     3 OT CG       0.27E+00    4.5     0.03653365       -11.0245968627 -2.89E-01
+     - OT LS       0.28E+00    2.1                      -11.0430531379
+     4 OT CG       0.28E+00    4.5     0.03129313       -11.0430931239 -1.85E-02
+     - OT LS       0.18E+00    2.4                      -11.0539659629
+     5 OT CG       0.18E+00    5.0     0.00991027       -11.0580007728 -1.49E-02
+     - OT LS       0.34E+00    2.1                      -11.0601335874
+     6 OT CG       0.34E+00    3.7     0.00522407       -11.0607168751 -2.72E-03
+     - OT LS       0.34E+00    2.2                      -11.0614730036
+     7 OT CG       0.34E+00    4.8     0.00158711       -11.0614730023 -7.56E-04
+     - OT LS       0.51E+00    2.5                      -11.0615651450
+     8 OT CG       0.51E+00    5.5     0.00062184       -11.0615757381 -1.03E-04
+     - OT LS       0.41E+00    2.6                      -11.0615877135
+     9 OT CG       0.41E+00    5.2     0.00042930       -11.0615884460 -1.27E-05
+     - OT LS       0.21E+00    2.5                      -11.0615886852
+    10 OT CG       0.21E+00    4.6     0.00014532       -11.0615915315 -3.09E-06
+     - OT LS       0.44E+00    2.2                      -11.0615920711
+    11 OT CG       0.44E+00    4.9     0.00006195       -11.0615922782 -7.47E-07
+     - OT LS       0.41E+00    2.6                      -11.0615924048
+    12 OT CG       0.41E+00    4.9     0.00002401       -11.0615924053 -1.27E-07
+     - OT LS       0.33E+00    2.5                      -11.0615924198
+    13 OT CG       0.33E+00    4.7     0.00001143       -11.0615924207 -1.54E-08
+     - OT LS       0.26E+00    2.3                      -11.0615924232
+    14 OT CG       0.26E+00    4.8     0.00000613       -11.0615924234 -2.72E-09
+     - OT LS       0.26E+00    2.4                      -11.0615924242
+    15 OT CG       0.26E+00    5.0     0.00000183       -11.0615924242 -7.86E-10
+     - OT LS       0.42E+00    2.4                      -11.0615924243
+    16 OT CG       0.42E+00    4.2     0.00000052       -11.0615924243 -1.12E-10
+     - OT LS       0.45E+00    2.3                      -11.0615924243
+    17 OT CG       0.45E+00    4.3     0.00000020       -11.0615924243 -9.60E-12
+     - OT LS       0.19E+00    2.5                      -11.0615924243
+    18 OT CG       0.19E+00    4.0     0.00000009       -11.0615924244 -6.22E-13
 
   *** SCF run converged in    18 steps ***
 
@@ -857,10 +858,10 @@
 
   Overlap energy of the core charge distribution:               0.00000016213821
   Self energy of the core charge distribution:                -27.64177388686548
-  Core Hamiltonian energy:                                      8.19063126077490
-  Hartree energy:                                              11.58797403061902
-  Exchange-correlation energy:                                 -2.56257670885271
-  Hartree-Fock Exchange energy:                                -0.63584728216454
+  Core Hamiltonian energy:                                      8.19063126094864
+  Hartree energy:                                              11.58797403044912
+  Exchange-correlation energy:                                 -2.56257670885515
+  Hartree-Fock Exchange energy:                                -0.63584728216593
 
   Total energy:                                               -11.06159242435060
 
@@ -869,7 +870,7 @@
 
 
   Integrated spin density:                                          1.0000000000
-  Integrated absolute spin density:                                 1.0639841265
+  Integrated absolute spin density:                                 1.0639841268
   Ideal and single determinant S**2 :                    0.750000       0.753359
 
  !-----------------------------------------------------------------------------!
@@ -914,7 +915,7 @@
  KERNEL|                                                   Apply ADMM Kernel XC 
  KERNEL|                                                   Symmetric ADMM Kernel
  KERNEL| Spin symmetry of excitations                               Unrestricted
- TDDFPT| Full linear response without the Tamm-Dancoff approximation
+ TDDFPT| Equation                                                           ABBA
  TDDFPT| Number of states calculated                                           8
  TDDFPT| Number of Davidson iterations                                        60
  TDDFPT| Davidson iteration convergence                                0.367E-06
@@ -949,16 +950,16 @@
  -------------------------------------------------------------------------------
 
     State    Exc. energy (eV)      Convergence (eV)
-        1       2.6843813            -2.6088E+00
-        2       6.9487843            -2.6588E+00
-        3      10.7242135            -2.0075E+00
-        4      11.3598155            -1.6561E+00
-        5      11.4387128            -1.6355E+00
-        6      12.1331211            -1.6579E+00
-        7      12.3117872            -1.9124E+00
-        8      13.0493065            -1.2331E+00
+        1       2.6843813             2.6844E+00
+        2       6.9487843             6.9488E+00
+        3      10.7242135             1.0724E+01
+        4      11.3598155             1.1360E+01
+        5      11.4387128             1.1439E+01
+        6      12.1331211             1.2133E+01
+        7      12.3117872             1.2312E+01
+        8      13.0493065             1.3049E+01
 
-             1            49.5          9.7709E-02                      0
+             1            70.8          4.7955E-01                      0
 
     State    Exc. energy (eV)      Convergence (eV)
         1       2.4162404            -2.6814E-01
@@ -970,7 +971,7 @@
         7      12.2102670            -1.0152E-01
         8      12.8745395            -1.7477E-01
 
-             2            53.9          9.8540E-03                      0
+             2            70.3          9.8540E-03                      0
 
     State    Exc. energy (eV)      Convergence (eV)
         1       2.4070075            -9.2328E-03
@@ -982,11 +983,11 @@
         7      12.2096053            -6.6170E-04
         8      12.8727349            -1.8046E-03
 
-             3            53.5          3.5075E-04                      0
+             3            74.7          3.5075E-04                      0
 
     State    Exc. energy (eV)      Convergence (eV)
         1       2.4069965            -1.1000E-05
-        2       6.7889547            -1.7138E-08
+        2       6.7889548            -1.7138E-08
         3      10.5001577            -3.5288E-05
         4      11.1804972            -7.9833E-05
         5      11.1828540            -2.1012E-05
@@ -994,11 +995,11 @@
         7      12.2096035            -1.7975E-06
         8      12.8726822            -5.2688E-05
 
-             4            49.9          9.1724E-06                      2
+             4            71.6          9.1724E-06                      2
 
     State    Exc. energy (eV)      Convergence (eV)
-        1       2.4069965            -7.4240E-09
-        2       6.7889547            -6.7664E-12
+        1       2.4069965            -7.4242E-09
+        2       6.7889548            -6.7211E-12
         3      10.5001576            -1.0375E-07
         4      11.1804970            -2.1631E-07
         5      11.1828540            -8.6987E-08
@@ -1006,16 +1007,9 @@
         7      12.2096035            -3.9781E-09
         8      12.8726818            -4.1662E-07
 
-             5            56.0          1.4566E-07                      8
- 
- -------------------------------------------------------------------------------
- -  TDDFPT run converged in 5 iteration(s) 
- -------------------------------------------------------------------------------
+             5            70.0          1.4566E-07                      8
 
- TDDFPT| Full linear response, vectors X and Y with <X|S|X> - <Y|S|Y> = 1
- TDDFPT| Transition dipoles and oscillator strengths calculated from         X+Y
- TDDFPT| Excitation analysis and NTOs calculated from                          X
- TDDFPT| State number and weight of the de-excitations <Y|S|Y>
+ TDDFPT| State number and weight of the de-excitations <Y|S|Y>, with <X|S|X> - <Y|S|Y> = 1
  TDDFPT|       1                                                        0.008171
  TDDFPT|       2                                                        0.001878
  TDDFPT|       3                                                        0.004314
@@ -1024,6 +1018,11 @@
  TDDFPT|       6                                                        0.001789
  TDDFPT|       7                                                        0.000928
  TDDFPT|       8                                                        0.001548
+ TDDFPT| The excitation analysis and the natural transition orbitals contain only X
+ 
+ -------------------------------------------------------------------------------
+ -  TDDFPT run converged in 5 iteration(s) 
+ -------------------------------------------------------------------------------
 
  U-TDDFPT states of multiplicity 2
  Transition dipoles calculated using length formulation
@@ -1031,14 +1030,14 @@
          State    Excitation        Transition dipole (a.u.)        Oscillator
          number   energy (eV)       x           y           z     strength (a.u.)
          ------------------------------------------------------------------------
- TDDFPT|      1       2.40700  -1.9799E-01 -1.9253E-07  1.5582E-06   2.31175E-03
- TDDFPT|      2       6.78895  -8.7871E-07 -2.4290E-06  1.2450E-06   1.36753E-12
- TDDFPT|      3      10.50016  -1.3699E-06  3.8524E-06 -5.9489E-02   9.10375E-04
- TDDFPT|      4      11.18050  -2.7476E-01 -7.5444E-06 -8.1714E-06   2.06792E-02
- TDDFPT|      5      11.18285   5.7135E-05 -5.8733E-02 -4.8561E-06   9.45089E-04
- TDDFPT|      6      11.94860   6.6970E-07 -2.6473E-05  5.5622E-01   9.05658E-02
- TDDFPT|      7      12.20960  -2.2178E-05  4.4934E-06  2.4342E-05   3.30411E-10
- TDDFPT|      8      12.87268  -6.1963E-06 -3.6770E-01 -3.1773E-05   4.26397E-02
+ TDDFPT|      1       2.40700  -1.9799E-01 -1.9253E-07  1.5580E-06   2.31175E-03
+ TDDFPT|      2       6.78895  -8.7829E-07 -2.4290E-06  1.2450E-06   1.36744E-12
+ TDDFPT|      3      10.50016  -1.3706E-06  3.8519E-06 -5.9489E-02   9.10375E-04
+ TDDFPT|      4      11.18050  -2.7476E-01 -7.5452E-06 -8.1697E-06   2.06792E-02
+ TDDFPT|      5      11.18285   5.7139E-05 -5.8733E-02 -4.8558E-06   9.45089E-04
+ TDDFPT|      6      11.94860   6.7040E-07 -2.6471E-05  5.5622E-01   9.05658E-02
+ TDDFPT|      7      12.20960  -2.2176E-05  4.4948E-06  2.4342E-05   3.30393E-10
+ TDDFPT|      8      12.87268  -6.1963E-06 -3.6770E-01 -3.1770E-05   4.26397E-02
 
  TDDFPT : CheckSum E =   0.10837912E+01
 
@@ -1095,27 +1094,27 @@
  -                            Natural Orbital analysis                         -
  -------------------------------------------------------------------------------
    STATE NR.      1             2.40700 eV
-     Particle-Hole state: 1   Spin:2     Eigenvalue: 0.99594   Sum Eigv: 0.99594
+     Particle-Hole state: 1   Spin:2     Eigenvalue: 1.00408   Sum Eigv: 1.00408
    STATE NR.      2             6.78895 eV
-     Particle-Hole state: 1   Spin:2     Eigenvalue: 0.99350   Sum Eigv: 0.99350
+     Particle-Hole state: 1   Spin:2     Eigenvalue: 0.99536   Sum Eigv: 0.99536
    STATE NR.      3            10.50016 eV
-     Particle-Hole state: 1   Spin:2     Eigenvalue: 0.59842   Sum Eigv: 0.59842
-     Particle-Hole state: 2   Spin:1     Eigenvalue: 0.38312   Sum Eigv: 0.98154
+     Particle-Hole state: 1   Spin:2     Eigenvalue: 0.60100   Sum Eigv: 0.60100
+     Particle-Hole state: 2   Spin:1     Eigenvalue: 0.38477   Sum Eigv: 0.98577
    STATE NR.      4            11.18050 eV
-     Particle-Hole state: 1   Spin:1     Eigenvalue: 0.98586   Sum Eigv: 0.98586
+     Particle-Hole state: 1   Spin:1     Eigenvalue: 0.98694   Sum Eigv: 0.98694
    STATE NR.      5            11.18285 eV
-     Particle-Hole state: 1   Spin:2     Eigenvalue: 0.62031   Sum Eigv: 0.62031
-     Particle-Hole state: 2   Spin:1     Eigenvalue: 0.33762   Sum Eigv: 0.95792
-     Particle-Hole state: 3   Spin:1     Eigenvalue: 0.02187   Sum Eigv: 0.97979
+     Particle-Hole state: 1   Spin:2     Eigenvalue: 0.62337   Sum Eigv: 0.62337
+     Particle-Hole state: 2   Spin:1     Eigenvalue: 0.33929   Sum Eigv: 0.96266
+     Particle-Hole state: 3   Spin:1     Eigenvalue: 0.02198   Sum Eigv: 0.98464
    STATE NR.      6            11.94860 eV
-     Particle-Hole state: 1   Spin:1     Eigenvalue: 0.58786   Sum Eigv: 0.58786
-     Particle-Hole state: 2   Spin:2     Eigenvalue: 0.38109   Sum Eigv: 0.96895
-     Particle-Hole state: 3   Spin:2     Eigenvalue: 0.01489   Sum Eigv: 0.98385
+     Particle-Hole state: 1   Spin:1     Eigenvalue: 0.58891   Sum Eigv: 0.58891
+     Particle-Hole state: 2   Spin:2     Eigenvalue: 0.38177   Sum Eigv: 0.97069
+     Particle-Hole state: 3   Spin:2     Eigenvalue: 0.01492   Sum Eigv: 0.98561
    STATE NR.      7            12.20960 eV
-     Particle-Hole state: 1   Spin:1     Eigenvalue: 0.99310   Sum Eigv: 0.99310
+     Particle-Hole state: 1   Spin:1     Eigenvalue: 0.99403   Sum Eigv: 0.99403
    STATE NR.      8            12.87268 eV
-     Particle-Hole state: 1   Spin:1     Eigenvalue: 0.61927   Sum Eigv: 0.61927
-     Particle-Hole state: 2   Spin:2     Eigenvalue: 0.36526   Sum Eigv: 0.98453
+     Particle-Hole state: 1   Spin:1     Eigenvalue: 0.62023   Sum Eigv: 0.62023
+     Particle-Hole state: 2   Spin:2     Eigenvalue: 0.36583   Sum Eigv: 0.98605
  -------------------------------------------------------------------------------
 
  ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -11.061592424350604
@@ -1158,91 +1157,91 @@
  flops     5 x     5 x     4               138600       0.0%    100.0%      0.0%     
  flops    13 x    13 x     3               234234       0.0%    100.0%      0.0%     
  flops    13 x    13 x     4               312312       0.0%    100.0%      0.0%     
- flops     5 x     3 x     5               346800       0.0%    100.0%      0.0%     
- flops    13 x     3 x     5               450840       0.0%    100.0%      0.0%     
- flops     5 x     3 x    13               450840       0.0%    100.0%      0.0%     
- flops     5 x     4 x     5               461600       0.0%    100.0%      0.0%     
- flops    13 x     4 x     5               600080       0.0%    100.0%      0.0%     
- flops     5 x     4 x    13               600080       0.0%    100.0%      0.0%     
- flops    13 x     3 x    13               624624       0.0%    100.0%      0.0%     
- flops    13 x     4 x    13               831480       0.0%    100.0%      0.0%     
- flops     5 x    23 x     5              2208000       0.0%    100.0%      0.0%     
- flops    13 x    23 x     5              2870400       0.0%    100.0%      0.0%     
- flops     5 x    23 x    13              2870400       0.0%    100.0%      0.0%     
- flops    13 x    23 x    13              3731520       0.0%    100.0%      0.0%     
- flops    28 x     5 x     5              6014400       0.0%    100.0%      0.0%     
- flops     5 x     5 x    28              6014400       0.0%    100.0%      0.0%     
- flops    28 x     5 x    13              7818720       0.0%    100.0%      0.0%     
- flops    28 x    13 x     5              7818720       0.0%    100.0%      0.0%     
- flops    13 x     5 x    28              7818720       0.0%    100.0%      0.0%     
- flops     5 x    13 x    28              7818720       0.0%    100.0%      0.0%     
- flops    28 x    13 x    13             10164336       0.0%    100.0%      0.0%     
- flops    13 x    13 x    28             10164336       0.0%    100.0%      0.0%     
- flops    32 x     5 x     5             13747200       0.0%    100.0%      0.0%     
- flops     5 x     5 x    32             13747200       0.0%    100.0%      0.0%     
- flops    32 x     5 x    13             17871360       0.0%    100.0%      0.0%     
- flops    32 x    13 x     5             17871360       0.0%    100.0%      0.0%     
- flops    13 x     5 x    32             17871360       0.0%    100.0%      0.0%     
- flops     5 x    13 x    32             17871360       0.0%    100.0%      0.0%     
- flops    32 x    13 x    13             23232768       0.0%    100.0%      0.0%     
- flops    13 x    13 x    32             23232768       0.0%    100.0%      0.0%     
- flops    28 x    28 x     5             50520960       0.0%    100.0%      0.0%     
- flops    28 x     5 x    28             50520960       0.0%    100.0%      0.0%     
- flops    28 x    21 x    21             57788640       0.0%    100.0%      0.0%     
- flops    28 x    28 x    21             57788640       0.0%    100.0%      0.0%     
- flops    28 x    28 x    13             65677248       0.0%    100.0%      0.0%     
- flops    28 x    13 x    28             65677248       0.0%    100.0%      0.0%     
- flops    28 x    21 x    73            100442160       0.0%    100.0%      0.0%     
- flops    28 x    73 x    21            100442160       0.0%    100.0%      0.0%     
- flops    28 x    32 x     5            115476480       0.0%    100.0%      0.0%     
- flops    32 x    28 x     5            115476480       0.0%    100.0%      0.0%     
- flops    28 x     5 x    32            115476480       0.0%    100.0%      0.0%     
- flops    32 x     5 x    28            115476480       0.0%    100.0%      0.0%     
- flops    32 x    21 x    21            132088320       0.0%    100.0%      0.0%     
- flops    28 x    32 x    21            132088320       0.0%    100.0%      0.0%     
- flops    32 x    28 x    21            132088320       0.0%    100.0%      0.0%     
- flops    28 x    32 x    13            150119424       0.0%    100.0%      0.0%     
- flops    32 x    28 x    13            150119424       0.0%    100.0%      0.0%     
- flops    28 x    13 x    32            150119424       0.0%    100.0%      0.0%     
- flops    32 x    13 x    28            150119424       0.0%    100.0%      0.0%     
- flops    28 x    73 x    73            174578040       0.0%    100.0%      0.0%     
- flops    32 x    21 x    73            229582080       0.0%    100.0%      0.0%     
- flops    32 x    73 x    21            229582080       0.0%    100.0%      0.0%     
- flops    28 x    28 x    94            258672960       0.0%    100.0%      0.0%     
- flops    32 x    32 x     5            263946240       0.0%    100.0%      0.0%     
- flops    32 x     5 x    32            263946240       0.0%    100.0%      0.0%     
- flops    32 x    32 x    21            301916160       0.0%    100.0%      0.0%     
- flops    32 x    32 x    13            343130112       0.0%    100.0%      0.0%     
- flops    32 x    13 x    32            343130112       0.0%    100.0%      0.0%     
- flops    32 x    73 x    73            399035520       0.0%    100.0%      0.0%     
- flops    28 x    32 x    94            591252480       0.0%    100.0%      0.0%     
- flops    32 x    28 x    94            591252480       0.0%    100.0%      0.0%     
- flops    32 x    32 x    94           1351434240       0.0%    100.0%      0.0%     
+ flops     5 x     3 x     5               342000       0.0%    100.0%      0.0%     
+ flops    13 x     3 x     5               444600       0.0%    100.0%      0.0%     
+ flops     5 x     3 x    13               444600       0.0%    100.0%      0.0%     
+ flops     5 x     4 x     5               455200       0.0%    100.0%      0.0%     
+ flops    13 x     4 x     5               591760       0.0%    100.0%      0.0%     
+ flops     5 x     4 x    13               591760       0.0%    100.0%      0.0%     
+ flops    13 x     3 x    13               616512       0.0%    100.0%      0.0%     
+ flops     5 x    23 x     5               736000       0.0%    100.0%      0.0%     
+ flops    13 x     4 x    13               820664       0.0%    100.0%      0.0%     
+ flops    13 x    23 x     5               956800       0.0%    100.0%      0.0%     
+ flops     5 x    23 x    13               956800       0.0%    100.0%      0.0%     
+ flops    28 x     5 x     5              1176000       0.0%    100.0%      0.0%     
+ flops     5 x     5 x    28              1176000       0.0%    100.0%      0.0%     
+ flops    13 x    23 x    13              1243840       0.0%    100.0%      0.0%     
+ flops    28 x     5 x    13              1528800       0.0%    100.0%      0.0%     
+ flops    28 x    13 x     5              1528800       0.0%    100.0%      0.0%     
+ flops    13 x     5 x    28              1528800       0.0%    100.0%      0.0%     
+ flops     5 x    13 x    28              1528800       0.0%    100.0%      0.0%     
+ flops    28 x    13 x    13              1987440       0.0%    100.0%      0.0%     
+ flops    13 x    13 x    28              1987440       0.0%    100.0%      0.0%     
+ flops    32 x     5 x     5              2688000       0.0%    100.0%      0.0%     
+ flops     5 x     5 x    32              2688000       0.0%    100.0%      0.0%     
+ flops    32 x     5 x    13              3494400       0.0%    100.0%      0.0%     
+ flops    32 x    13 x     5              3494400       0.0%    100.0%      0.0%     
+ flops    13 x     5 x    32              3494400       0.0%    100.0%      0.0%     
+ flops     5 x    13 x    32              3494400       0.0%    100.0%      0.0%     
+ flops    32 x    13 x    13              4542720       0.0%    100.0%      0.0%     
+ flops    13 x    13 x    32              4542720       0.0%    100.0%      0.0%     
+ flops    28 x    28 x     5              9878400       0.0%    100.0%      0.0%     
+ flops    28 x     5 x    28              9878400       0.0%    100.0%      0.0%     
+ flops    28 x    21 x    21             10372320       0.0%    100.0%      0.0%     
+ flops    28 x    28 x    21             10372320       0.0%    100.0%      0.0%     
+ flops    28 x    28 x    13             12841920       0.0%    100.0%      0.0%     
+ flops    28 x    13 x    28             12841920       0.0%    100.0%      0.0%     
+ flops    28 x    21 x    73             18028080       0.0%    100.0%      0.0%     
+ flops    28 x    73 x    21             18028080       0.0%    100.0%      0.0%     
+ flops    28 x    32 x     5             22579200       0.0%    100.0%      0.0%     
+ flops    32 x    28 x     5             22579200       0.0%    100.0%      0.0%     
+ flops    28 x     5 x    32             22579200       0.0%    100.0%      0.0%     
+ flops    32 x     5 x    28             22579200       0.0%    100.0%      0.0%     
+ flops    32 x    21 x    21             23708160       0.0%    100.0%      0.0%     
+ flops    28 x    32 x    21             23708160       0.0%    100.0%      0.0%     
+ flops    32 x    28 x    21             23708160       0.0%    100.0%      0.0%     
+ flops    28 x    32 x    13             29352960       0.0%    100.0%      0.0%     
+ flops    32 x    28 x    13             29352960       0.0%    100.0%      0.0%     
+ flops    28 x    13 x    32             29352960       0.0%    100.0%      0.0%     
+ flops    32 x    13 x    28             29352960       0.0%    100.0%      0.0%     
+ flops    28 x    73 x    73             31334520       0.0%    100.0%      0.0%     
+ flops    32 x    21 x    73             41207040       0.0%    100.0%      0.0%     
+ flops    32 x    73 x    21             41207040       0.0%    100.0%      0.0%     
+ flops    28 x    28 x    94             46428480       0.0%    100.0%      0.0%     
+ flops    32 x    32 x     5             51609600       0.0%    100.0%      0.0%     
+ flops    32 x     5 x    32             51609600       0.0%    100.0%      0.0%     
+ flops    32 x    32 x    21             54190080       0.0%    100.0%      0.0%     
+ flops    32 x    32 x    13             67092480       0.0%    100.0%      0.0%     
+ flops    32 x    13 x    32             67092480       0.0%    100.0%      0.0%     
+ flops    32 x    73 x    73             71621760       0.0%    100.0%      0.0%     
+ flops    28 x    32 x    94            106122240       0.0%    100.0%      0.0%     
+ flops    32 x    28 x    94            106122240       0.0%    100.0%      0.0%     
+ flops    32 x    32 x    94            242565120       0.0%    100.0%      0.0%     
  flops inhomo. stacks                           0       0.0%      0.0%      0.0%
- flops total                         7.575939E+09       0.0%    100.0%      0.0%
- flops max/rank                      4.304930E+09       0.0%    100.0%      0.0%
+ flops total                         1.410228E+09       0.0%    100.0%      0.0%
+ flops max/rank                    801.680776E+06       0.0%    100.0%      0.0%
  matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
- matmuls total                             298728       0.0%    100.0%      0.0%
- number of processed stacks                 76546       0.0%    100.0%      0.0%
- average stack size                                     0.0       3.9       0.0
- marketing flops                     7.819356E+09
+ matmuls total                              70200       0.0%    100.0%      0.0%
+ number of processed stacks                 23458       0.0%    100.0%      0.0%
+ average stack size                                     0.0       3.0       0.0
+ marketing flops                     1.410742E+09
  -------------------------------------------------------------------------------
- # multiplications                           5089
- max memory usage/rank               5.910630E+09
+ # multiplications                           3153
+ max memory usage/rank               6.018331E+09
  # max total images/rank                        2
  # max 3D layers                                1
- # MPI messages exchanged                   10178
+ # MPI messages exchanged                    6306
  MPI messages size (bytes):
-  total size                       132.957960E+06
+  total size                        25.556424E+06
   min size                           0.000000E+00
   max size                         207.552000E+03
-  average size                      13.063270E+03
+  average size                       4.052716E+03
  MPI breakdown and total messages size (bytes):
-             size <=      128                2464                   133040
-       128 < size <=     8192                4658                  4887328
-      8192 < size <=    32768                2081                 46059432
-     32768 < size <=   131072                 780                 41405520
-    131072 < size <=  4194304                 195                 40472640
+             size <=      128                2392                   132080
+       128 < size <=     8192                3354                  2169504
+      8192 < size <=    32768                 385                  8558760
+     32768 < size <=   131072                 140                  7431760
+    131072 < size <=  4194304                  35                  7264320
    4194304 < size <= 16777216                   0                        0
   16777216 < size                               0                        0
  -------------------------------------------------------------------------------
@@ -1257,10 +1256,10 @@
  -------------------------------------------------------------------------------
  ROUTINE             CALLS      AVE VOLUME [Bytes]
  MP_Bcast               93                     12.
- MP_Allreduce        20615                      9.
- MP_Alltoall         50906                    650.
- MP_ISend            35630                   3169.
- MP_IRecv            37066                   1905.
+ MP_Allreduce        13047                      9.
+ MP_Alltoall         34031                    471.
+ MP_ISend            21934                   1035.
+ MP_IRecv            23370                    617.
  -------------------------------------------------------------------------------
 
  -------------------------------------------------------------------------------
@@ -1289,42 +1288,42 @@
  -------------------------------------------------------------------------------
  ROUTINE                          CALLS           SELF TIME          TOTAL TIME
                                           AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
- library                          14578     0.000     0.000    96.872    97.175
- 2d_local                          7281     0.029     0.029    64.657    64.994
- 1d_local                          7281     0.028     0.028    32.210    32.244
- 2d_l_bw_o_180_180_90              2348    31.342    31.745    31.342    31.745
- 2d_l_fw_o_180_180_90              2359    31.100    31.209    31.100    31.209
- 1d_l_bw_o_180_16200               2348    18.201    18.247    18.201    18.247
- 1d_l_fw_o_180_16200               2359    12.633    12.700    12.633    12.700
- 2d_l_fw_o_108_108_54               466     0.990     0.991     0.990     0.991
- 2d_l_bw_o_108_108_54               392     0.827     0.849     0.827     0.849
- 1d_l_fw_o_108_5833                 466     0.300     0.600     0.300     0.600
- 1d_l_bw_o_108_5833                 392     0.299     0.598     0.299     0.598
- 2d_l_bw_o_60_60_30                 392     0.189     0.200     0.189     0.200
- 2d_l_fw_o_60_60_30                 466     0.118     0.121     0.118     0.121
- 1d_l_bw_o_60_1801                  392     0.040     0.079     0.040     0.079
- 1d_l_fw_o_60_1801                  466     0.028     0.057     0.028     0.057
- 2d_l_bw_o_36_36_18                 392     0.036     0.040     0.036     0.040
- 2d_l_fw_o_36_36_18                 466     0.026     0.027     0.026     0.027
- 1d_l_bw_o_36_649                   392     0.008     0.017     0.008     0.017
- 1d_l_fw_o_36_649                   466     0.006     0.012     0.006     0.012
+ library                          14578     0.000     0.000   129.131   129.545
+ 2d_local                          7281     0.038     0.038    86.807    86.916
+ 2d_l_fw_o_180_180_90              2359    42.729    42.799    42.729    42.799
+ 1d_local                          7281     0.035     0.035    42.318    42.622
+ 2d_l_bw_o_180_180_90              2348    41.079    41.079    41.079    41.079
+ 1d_l_bw_o_180_16200               2348    23.342    23.452    23.342    23.452
+ 1d_l_fw_o_180_16200               2359    17.020    17.195    17.020    17.195
+ 2d_l_fw_o_108_108_54               466     1.295     1.300     1.295     1.300
+ 2d_l_bw_o_108_108_54               392     1.176     1.205     1.176     1.205
+ 1d_l_fw_o_108_5833                 466     0.427     0.855     0.427     0.855
+ 1d_l_bw_o_108_5833                 392     0.394     0.789     0.394     0.789
+ 2d_l_bw_o_60_60_30                 392     0.241     0.243     0.241     0.243
+ 2d_l_fw_o_60_60_30                 466     0.154     0.155     0.154     0.155
+ 1d_l_bw_o_60_1801                  392     0.063     0.126     0.063     0.126
+ 1d_l_fw_o_60_1801                  466     0.058     0.116     0.058     0.116
+ 2d_l_bw_o_36_36_18                 392     0.060     0.062     0.060     0.062
+ 2d_l_fw_o_36_36_18                 466     0.036     0.037     0.036     0.037
+ 1d_l_bw_o_36_649                   392     0.016     0.031     0.016     0.031
+ 1d_l_fw_o_36_649                   466     0.012     0.024     0.012     0.024
  register_2d_local                    8     0.000     0.000     0.005     0.005
  register_2d_l_fw_o_36_36_18          1     0.001     0.001     0.001     0.001
  register_2d_l_fw_o_180_180_90        1     0.001     0.001     0.001     0.001
  register_2d_l_bw_o_36_36_18          1     0.001     0.001     0.001     0.001
  register_1d_local                    8     0.000     0.000     0.001     0.001
- register_2d_l_fw_o_108_108_54        1     0.000     0.000     0.000     0.000
- register_2d_l_fw_o_60_60_30          1     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_108_108_54        1     0.001     0.001     0.001     0.001
+ register_2d_l_fw_o_60_60_30          1     0.001     0.001     0.001     0.001
  register_2d_l_bw_o_180_180_90        1     0.000     0.000     0.000     0.000
  register_2d_l_bw_o_108_108_54        1     0.000     0.000     0.000     0.000
  register_2d_l_bw_o_60_60_30          1     0.000     0.000     0.000     0.000
  register_1d_l_fw_o_180_16200         1     0.000     0.000     0.000     0.000
- register_1d_l_bw_o_36_649            1     0.000     0.000     0.000     0.000
  register_1d_l_fw_o_36_649            1     0.000     0.000     0.000     0.000
- register_1d_l_fw_o_108_5833          1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_36_649            1     0.000     0.000     0.000     0.000
  register_1d_l_bw_o_60_1801           1     0.000     0.000     0.000     0.000
- register_1d_l_bw_o_180_16200         1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_108_5833          1     0.000     0.000     0.000     0.000
  register_1d_l_fw_o_60_1801           1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_180_16200         1     0.000     0.000     0.000     0.000
  register_1d_l_bw_o_108_5833          1     0.000     0.000     0.000     0.000
  -------------------------------------------------------------------------------
 
@@ -1337,7 +1336,7 @@
  Host                                                  8          56          56
  -------------------------------------------------------------------------------
 
- MEMORY| Estimated peak process memory [MiB]                                4026
+ MEMORY| Estimated peak process memory [MiB]                                4062
 
  -------------------------------------------------------------------------------
  ----                             MULTIGRID INFO                            ----
@@ -1357,9 +1356,9 @@
  ROUTINE             CALLS      AVE VOLUME [Bytes]
  MP_Group                7
  MP_Bcast              309                 116596.
- MP_Allreduce         3875                    978.
+ MP_Allreduce         5027                    754.
  MP_Sync                54
- MP_Alltoall          8936               51491583.
+ MP_Alltoall          8939               51474303.
  MP_SendRecv          2010                6861952.
  MP_ISendRecv         1570                7374717.
  MP_Wait              1595
@@ -1517,62 +1516,59 @@
  -------------------------------------------------------------------------------
  SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
                                 MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
- CP2K                                 1  1.0    0.021    0.021  368.687  368.687
- qs_energies                          1  2.0    0.000    0.000  368.359  368.359
- qs_energies_properties               1  3.0    0.000    0.000  270.946  270.946
- tddfpt                               1  4.0    0.001    0.001  270.946  270.946
- tddfpt_energies                      1  5.0    0.000    0.000  270.938  270.938
- full_response_davidson_solver        1  6.0    0.001    0.001  262.762  262.762
- tddfpt_compute_Aop_evects           10  7.0    0.000    0.000  262.591  262.591
- fhxc_kernel                         10  8.0    0.008    0.008  261.758  261.758
- fft_wrap_pw1pw2                   7281 11.4    0.093    0.093  246.811  248.529
- fft_wrap_pw1pw2_300               4707 12.6    7.891    7.916  235.330  237.017
- fft3d_ps                          7281 13.4  129.934  130.514  194.761  196.926
- qs_fxc_apply                       160  9.0    0.005    0.005  176.542  176.579
- qs_fxc_eval                        160 10.0    7.579    7.847  175.984  175.998
- xc_calc_2nd_deriv_analytical       160 11.0   22.356   22.867  105.494  105.591
- scf_env_do_scf                       1  3.0    0.000    0.000   96.724   96.724
- xc_pw_divergence                   392 11.6    7.525    7.803   92.358   93.149
- scf_env_do_scf_inner_loop           35  4.0    0.002    0.003   92.944   92.944
- qs_ks_update_qs_env                 36  5.0    0.000    0.000   84.972   84.973
- rebuild_ks_matrix                   35  6.0    0.000    0.000   84.968   84.969
- qs_ks_build_kohn_sham_matrix        35  7.0    0.007    0.007   84.968   84.969
- calculate_rho_elec                 466  9.2    2.475    2.477   74.369   74.370
- density_rs2pw                      466 10.2    0.019    0.019   64.555   64.771
- qs_vxc_create                       70  8.0    0.002    0.002   64.269   64.269
- xc_rho_set_and_dset_create          72 10.0    4.577    4.820   52.386   53.007
- xc_vxc_pw_create                    36  9.0    1.026    1.077   44.310   44.310
- mp_alltoall_z22v                  7281 15.4   37.254   39.553   37.254   39.553
- qs_rho_update_rho_low              117  7.8    0.001    0.001   37.377   37.377
- integrate_v_rspace                 392  9.0    0.011    0.011   34.560   34.631
- potential_pw2rs                    392 10.0    0.108    0.113   33.920   33.991
- x_to_yz                           3524 14.2   17.223   17.796   33.803   33.923
- yz_to_x                           3757 14.6   10.274   10.416   30.948   32.411
- tddfpt_construct_aux_fit_densi      81  9.0    0.002    0.002   26.212   26.466
- xc_functional_eval                 108 11.0    0.001    0.001   25.509   26.194
- xwpbe_lsd_eval                      36 12.0   19.945   20.565   19.945   20.565
- pw_gather_p                       3757 13.6   19.830   19.980   19.830   19.980
- xc_exc_calc                         34  9.0    0.177    0.177   19.957   19.957
- pw_scatter_p                      3524 13.2   11.456   11.689   11.456   11.689
- admm_mo_calc_rho_aux                35  8.0    0.001    0.001   11.417   11.425
- transfer_rs2pw                    1866 11.2    0.020    0.020   10.162   10.425
- fft_wrap_pw1pw2_100                858 12.1    0.335    0.337    8.854    8.988
- transfer_rs2pw_300                 468 12.2    6.277    6.393    8.141    8.457
- create_kernel_env                    2  6.0    0.000    0.000    7.259    7.555
- qs_fxc_prep                          2  7.0    0.000    0.000    7.241    7.540
- qs_fxc_deriv                         2  8.0    0.000    0.000    7.241    7.540
- xc_prep_2nd_deriv                    2  9.0    0.000    0.000    7.241    7.540
- pw_copy_to_array                  3757 13.6    7.223    7.467    7.223    7.467
+ CP2K                                 1  1.0    0.039    0.065  492.223  492.223
+ qs_energies                          1  2.0    0.000    0.000  491.844  491.845
+ qs_energies_properties               1  3.0    0.000    0.000  366.521  366.521
+ tddfpt                               1  4.0    0.001    0.002  366.521  366.521
+ tddfpt_energies                      1  5.0    0.000    0.000  366.510  366.510
+ ABBA_davidson_solver                 1  6.0    0.001    0.002  357.594  357.594
+ multiply_trial_vectors_with_Ap       5  7.0    0.000    0.000  357.408  357.408
+ tddfpt_apply_hxc_kernel             10  8.0    0.000    0.000  357.246  357.246
+ fhxc_kernel                         10  9.0    0.009    0.009  357.246  357.246
+ fft_wrap_pw1pw2                   7281 12.2    0.114    0.116  337.779  337.901
+ fft_wrap_pw1pw2_300               4707 13.3   11.142   11.231  321.803  321.976
+ fft3d_ps                          7281 14.2  177.517  178.527  266.102  266.107
+ qs_fxc_apply                       160 10.0    0.007    0.007  240.125  240.175
+ qs_fxc_eval                        160 11.0   10.272   10.304  239.372  239.422
+ xc_calc_2nd_deriv_analytical       160 12.0   30.408   30.494  144.343  144.384
+ xc_pw_divergence                   392 12.4    9.891    9.941  126.828  126.856
+ scf_env_do_scf                       1  3.0    0.000    0.000  124.390  124.390
+ scf_env_do_scf_inner_loop           35  4.0    0.095    0.189  119.563  119.563
+ qs_ks_update_qs_env                 36  5.0    0.001    0.001  108.593  108.687
+ rebuild_ks_matrix                   35  6.0    0.000    0.000  108.496  108.496
+ qs_ks_build_kohn_sham_matrix        35  7.0    0.009    0.009  108.496  108.496
+ calculate_rho_elec                 466  9.9    2.439    2.439  101.287  101.287
+ density_rs2pw                      466 10.9    0.022    0.023   89.398   89.511
+ qs_vxc_create                       70  8.0    0.002    0.002   80.334   80.335
+ xc_rho_set_and_dset_create          72 10.0    6.043    6.084   62.306   62.413
+ xc_vxc_pw_create                    36  9.0    1.320    1.331   56.619   56.620
+ mp_alltoall_z22v                  7281 16.2   53.189   54.326   53.189   54.326
+ qs_rho_update_rho_low              117  8.4    0.001    0.001   50.285   50.285
+ integrate_v_rspace                 392  9.8    0.014    0.014   48.348   48.403
+ potential_pw2rs                    392 10.8    0.157    0.160   47.550   47.605
+ yz_to_x                           3757 15.4   15.256   15.339   44.221   45.017
+ x_to_yz                           3524 14.9   20.052   20.102   44.275   44.484
+ tddfpt_construct_aux_fit_densi      81 10.0    0.003    0.003   35.802   36.009
+ pw_gather_p                       3757 14.4   27.343   27.427   27.343   27.427
+ xc_functional_eval                 108 11.0    0.001    0.001   26.377   26.440
+ xc_exc_calc                         34  9.0    0.178    0.178   23.713   23.713
+ xwpbe_lsd_eval                      36 12.0   20.526   20.584   20.526   20.584
+ admm_mo_calc_rho_aux                35  8.0    0.001    0.001   15.858   15.861
+ pw_scatter_p                      3524 13.9   15.770   15.779   15.770   15.779
+ transfer_rs2pw                    1866 11.9    0.025    0.025   14.850   14.875
+ fft_wrap_pw1pw2_100                858 12.9    0.464    0.470   12.387   12.408
+ transfer_rs2pw_300                 468 12.9    9.357    9.478   11.836   11.922
+ transfer_pw2rs                    1570 11.8    0.014    0.015   10.031   10.037
  -------------------------------------------------------------------------------
 
  The number of warnings for this run is : 1
  
  -------------------------------------------------------------------------------
-  **** **** ******  **  PROGRAM ENDED AT                 2026-12-29 15:26:42.922
- ***** ** ***  *** **   PROGRAM RAN ON                                    login4
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-30 00:56:44.146
+ ***** ** ***  *** **   PROGRAM RAN ON                                    login3
  **    ****   ******    PROGRAM RAN BY                                  eprop2d1
- ***** **    ** ** **   PROGRAM PROCESS ID                               3741286
+ ***** **    ** ** **   PROGRAM PROCESS ID                               3326757
   **** **  *******  **  PROGRAM STOPPED IN /scratch/hpc-prf-dyncrys/eprop2d1_Jan
-                                           /95_rirs_tddft_timings/pull_request/p
-                                           yscf_comparison/runs/NH2_HSE06/admm_r
+                                           /95_rirs_tddft_timings/pull_request/r
+                                           ound9/pyscf_n11/runs/NH2_HSE06/admm_r
                                            i_rs_full

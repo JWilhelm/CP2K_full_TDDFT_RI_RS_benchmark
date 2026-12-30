@@ -1,30 +1,65 @@
-"""Figure of the pull request: spectra of rubrene, run time of the TDDFT step and memory for four dyes."""
-import re, numpy as np, matplotlib; matplotlib.use("Agg")
+"""Figure of the pull request: TDDFT spectra with PBE0 of rubrene and silicon nanocrystals, (a)-(c) with the matrices A and B, (d)-(f) in the
+Tamm-Dancoff approximation, and (g)-(j) run times of PBE and PBE0. Usage: python3 make_figure.py [folder with <system>/<method>[_TDA]/run.out]"""
+import re, sys, numpy as np, matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MultipleLocator
-from collect import read
-plt.rcParams.update({"font.family": "Liberation Sans", "font.size": 9})
+plt.rcParams.update({"font.family": "Liberation Sans", "mathtext.fontset": "custom", "mathtext.it": "Liberation Sans:italic", "mathtext.rm": "Liberation Sans", "font.size": 9})
+RUNS = sys.argv[1] if len(sys.argv) > 1 else "."
 BROADENING = 0.1  # Gaussian standard deviation (eV)
-DYES = [("naphthalene", 18), ("indigo", 30), ("Nile red", 42), ("rubrene", 70)]  # name, number of atoms
-def lines(path):
-    t = open(path, errors="replace").read()
-    s = [(float(m[1]), float(m[2])) for m in re.finditer(r"TDDFPT\| +\d+ +([\d.]+)(?: +[-\d.E+]+){3} +([\d.E+-]+) *\n", t)]
-    return np.array(s).T
-def runs(dye): return (f"tamm_dancoff_before_after/{dye.replace("Nile ", "nile_")}_master_1/run.out", f"dyes/{dye.replace("Nile ", "nile_")}/four_centre/run.out", f"dyes/{dye.replace("Nile ", "nile_")}/ri_rs/run.out")
-STYLE = [("0.55", "Tamm-Dancoff, four-centre\n(current CP2K master)"), ("tab:blue", "full TDDFT, four-centre\n(this pull request)"), ("tab:red", "full TDDFT, RI-RS\n(this pull request)")]
-fig, ax = plt.subplots(1, 3, figsize=(9.0, 3.1), gridspec_kw={"width_ratios": [1.15, 1, 1]})
-w = np.linspace(1.5, 3.5, 801)
-for i, (p, (c, l)) in enumerate(zip(runs("rubrene"), STYLE)):
-    E, f = lines(p); s = sum(a * np.exp(-(w - e)**2 / 2 / BROADENING**2) / BROADENING / np.sqrt(2 * np.pi) for e, a in zip(E, f))
-    ax[0].plot(w, s, color=c, lw=[1.4, 3.4, 1.4][i], ls=["-", "-", "--"][i], zorder=[3, 2, 4][i], label=l)
-ax[0].set(xlabel="Excitation energy (eV)", ylabel="Absorption of rubrene,\noscillator strength per eV", xlim=(1.5, 3.5)); ax[0].xaxis.set_major_locator(MultipleLocator(1)); ax[0].xaxis.set_minor_locator(MultipleLocator(0.1)); ax[0].yaxis.set_major_locator(MultipleLocator(1)); ax[0].yaxis.set_minor_locator(MultipleLocator(0.1)); ax[0].set_ylim(0, 1.2)
-for a, key, scale, label in ((ax[1], "tddfpt", 1, "Run time of the TDDFT part (s)"), (ax[2], "mem", 1/1024, "Peak memory per MPI process (GiB)")):
-    for k, (c, l) in enumerate(STYLE):
-        a.bar(np.arange(4) + 0.27 * (k - 1), [read(runs(d)[k])[key] * scale for d, n in DYES], 0.25, color=c)
-    a.set_xticks(range(4), [f"{d.capitalize() if d[0].islower() else d}\n({n} atoms)" for d, n in DYES], fontsize=7.5); a.set(ylabel=label)
-ax[1].yaxis.set_major_locator(MultipleLocator(100)); ax[1].yaxis.set_minor_locator(MultipleLocator(20)); ax[2].yaxis.set_major_locator(MultipleLocator(1)); ax[2].yaxis.set_minor_locator(MultipleLocator(0.2)); ax[2].set_ylim(0, 5)
-for a, l in zip(ax, "abc"):
-    a.set_axisbelow(True); a.grid(True, color="0.85", linewidth=0.5); a.grid(True, which="minor", axis="y", color="0.93", linewidth=0.4); a.text(0.03, 0.97, f"({l})", transform=a.transAxes, va="top", bbox=dict(facecolor="white", edgecolor="none", pad=1))
-h, l = ax[0].get_legend_handles_labels()
-fig.legend(h, l, loc="upper center", ncol=3, frameon=True, fancybox=False, edgecolor="black", facecolor="white", framealpha=1)
-fig.tight_layout(rect=(0, 0, 1, 0.84)); fig.savefig("full_tddft_ri_rs.png", dpi=200)
+SYSTEMS = [("rubrene", "Rubrene C$_{42}$H$_{28}$ (70 atoms)", (1.5, 3.5)), ("Si45H56", "Si$_{45}$H$_{56}$ (101 atoms)", (3.4, 5.1)),
+           ("Si110H90", "Si$_{110}$H$_{90}$ (200 atoms)", (2.5, 4.5)), ("Si244H144", "Si$_{244}$H$_{144}$ (388 atoms)", None)]
+ORB, ORB_PBE, AUX = "TZVP-MOLOPT-PBE0-GTH", "TZVP-MOLOPT-PBE-GTH", "admm-tzp"
+METHODS = {"PBE": ("0.55", f"PBE\n{ORB_PBE}"), "PBE0_four_centre": ("tab:orange", f"PBE0, four-centre integrals\n{ORB}"),
+           "PBE0_four_centre_ADMM": ("tab:blue", f"PBE0, four-centre integrals\n{ORB}, ADMM: {AUX}"), "PBE0_RI_RS": ("tab:red", f"PBE0, RI-RS (this pull request)\n{ORB}")}
+NOT_CALCULATED = {("Si110H90", "PBE0_four_centre"): "not calculated: 1.6 TB of integrals"}
+LINES = {"PBE0_four_centre": (4.0, "-"), "PBE0_four_centre_ADMM": (2.2, "-"), "PBE0_RI_RS": (1.3, "--")}
+FRAME = dict(frameon=True, fancybox=False, edgecolor="black", facecolor="white", framealpha=1)
+def read(system, method):
+    """Run time of the TDDFT part (s), largest memory of one MPI process (GiB), states (eV, oscillator strength), iterations; None if the run is not complete."""
+    try: t = open(f"{RUNS}/{system}/{method}/run.out", errors="replace").read()
+    except FileNotFoundError: return None
+    w = re.findall(r"\n tddfpt  +\d+ +[\d.]+ +[\d.]+ +[\d.]+ +[\d.]+ +([\d.]+)", t); m = re.findall(r"Estimated peak process memory \[MiB\] +(\d+)", t)
+    if not w or "PROGRAM ENDED" not in t: return None
+    s = [(float(a), float(b)) for a, b in re.findall(r"TDDFPT\| +\d+ +([\d.]+)(?: +[-\d.E+]+){3} +([\d.E+-]+) *\n", t)]
+    return float(w[-1]), float(m[-1]) / 1024 if m else np.nan, s, int(re.search(r"TDDFPT run converged in (\d+)", t)[1])
+def step(top):
+    """Tick distance 1, 2 or 5 times a power of ten with about four ticks."""
+    p = 10.0 ** np.floor(np.log10(top / 4)); return p * min((1, 2, 5, 10), key=lambda x: abs(x * p - top / 4))
+def exponent(largest):
+    """Power of ten of the axis: the largest value is between 4 and 40, for several integer tick labels."""
+    return int(np.floor(np.log10(largest / 4)))
+def spectra(ax, system, title, window, suffix):
+    w = np.linspace(*window, 801)
+    y = {m: sum(f * np.exp(-(w - e)**2 / 2 / BROADENING**2) / BROADENING / np.sqrt(2 * np.pi) for e, f in r[2]) for m in LINES if (r := read(system, m + suffix))}
+    if y:
+        n = exponent(max(v.max() for v in y.values()))
+        for m, v in y.items(): ax.plot(w, v / 10.0**n, color=METHODS[m][0], lw=LINES[m][0], ls=LINES[m][1], label=METHODS[m][1])
+        top = 1.25 * max(v.max() for v in y.values()) / 10.0**n; ax.set_ylim(0, top); ax.yaxis.set_major_locator(MultipleLocator(max(1, step(top))))
+        ax.set_ylabel("Oscillator strength\ndensity (" + (f"10$^{{{n}}}$ " if n else "") + "eV$^{-1}$)")
+    if "PBE0_four_centre" not in y: ax.text(0.97, 0.95, "four-centre without ADMM:\nnot calculated", transform=ax.transAxes, ha="right", va="top", fontsize=7, color="0.3")
+    ax.set(title=title, xlabel="Excitation energy (eV)", xlim=window); ax.xaxis.set_major_locator(MultipleLocator(1)); ax.xaxis.set_minor_locator(MultipleLocator(0.2))
+def run_times(ax, system, title, labels):
+    r = {m: (read(system, m + "_TDA"), read(system, m)) for m in METHODS}; top = 1.3 * max([x[0] for p in r.values() for x in p if x] or [1]) / 60
+    for k, (m, (color, label)) in enumerate(METHODS.items()):
+        for x, dy, alpha in zip(r[m], (-0.2, 0.2), (0.45, 1.0)):
+            if x: ax.barh(k + dy, x[0] / 60, 0.36, color=color, alpha=alpha); ax.text(x[0] / 60 + 0.01 * top, k + dy, f"{x[0] / 60:.1f} ({x[3]})", va="center", fontsize=7)
+        if not any(r[m]): ax.text(0.01 * top, k, NOT_CALCULATED.get((system, m), "not calculated"), va="center", fontsize=7, color="0.3")
+    ax.set(title=title, xlabel="Run time of the TDDFT part (min)", xlim=(0, top), ylim=(3.6, -0.6)); ax.set_yticks(range(4), [l.replace(", ADMM: ", ",\nADMM: ") for _, l in METHODS.values()] if labels else [""] * 4, fontsize=7)
+    ax.xaxis.set_major_locator(MultipleLocator(max(1, step(top))))
+if __name__ == "__main__":
+    fig = plt.figure(figsize=(7.2, 10.2)); top = fig.add_gridspec(2, 3, left=0.095, right=0.985, top=0.89, bottom=0.535, wspace=0.42, hspace=0.85); low = fig.add_gridspec(2, 2, left=0.315, right=0.985, top=0.42, bottom=0.045, wspace=0.08, hspace=0.5)
+    a = [fig.add_subplot(top[i, j]) for i in range(2) for j in range(3)] + [fig.add_subplot(low[i, j]) for i in range(2) for j in range(2)]
+    for j, (s, t, w) in enumerate(SYSTEMS[:3]): spectra(a[j], s, t, w, ""); spectra(a[3 + j], s, t, w, "_TDA")
+    for j, (s, t, w) in enumerate(SYSTEMS): run_times(a[6 + j], s, t, j % 2 == 0)
+    for i, (x, l) in enumerate(zip(a, "abcdefghij")):
+        x.title.set_fontsize(9); x.set_axisbelow(True); x.grid(True, color="0.85", linewidth=0.5, axis="both" if i < 6 else "x")
+        x.text(0.03 if i < 6 else 0.98, 0.96, f"({l})", transform=x.transAxes, va="top", ha="left" if i < 6 else "right", fontweight="bold", bbox=dict(facecolor="white", edgecolor="none", pad=1))
+    h, l = a[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=3, fontsize=7.5, columnspacing=1.4, handlelength=1.8, **FRAME)
+    for y, text in ((0.918, "Spectra, full TDDFT with the matrices A and B (ABBA), Gaussian broadening 0.1 eV"), (0.703, "Spectra, Tamm-Dancoff approximation, Gaussian broadening 0.1 eV"), (0.448, "Run times for ten excited states on one node: Tamm-Dancoff approximation (light colour), ABBA (dark colour);\nin brackets: number of iterations")): fig.text(0.53, y, text, ha="center", fontweight="bold", fontsize=9)
+    fig.savefig("full_tddft_ri_rs.png", dpi=200)
+    for s, *_ in SYSTEMS:
+        for m in METHODS:
+            for x in ("_TDA", ""):
+                r = read(s, m + x)
+                if r: print(f"{s:10s} {m + x:26s} TDDFT {r[0]:8.1f} s  memory {r[1]:6.2f} GiB  {r[3]:2d} iterations  states " + " ".join(f"{e:.4f}" for e, f in r[2][:10]))
