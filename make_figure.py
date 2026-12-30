@@ -3,6 +3,7 @@ Tamm-Dancoff approximation, and (g)-(j) run times of SCF and TDDFT with PBE and 
 import re, sys, numpy as np, matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MultipleLocator
+
 plt.rcParams.update({"font.family": "Liberation Sans", "mathtext.fontset": "custom", "mathtext.it": "Liberation Sans:italic", "mathtext.rm": "Liberation Sans", "font.size": 9})
 RUNS = sys.argv[1] if len(sys.argv) > 1 else "."
 BROADENING = 0.1  # Gaussian standard deviation (eV)
@@ -10,9 +11,12 @@ SYSTEMS = [("rubrene", "Rubrene C$_{42}$H$_{28}$ (70 atoms)", (1.5, 3.5)), ("Si4
            ("Si110H90", "Si$_{110}$H$_{90}$ (200 atoms)", (2.5, 4.5)), ("Si244H144", "Si$_{244}$H$_{144}$ (388 atoms)", None)]
 ORB, ORB_PBE, AUX = "TZVP-MOLOPT-PBE0-GTH", "TZVP-MOLOPT-PBE-GTH", "admm-tzp"
 METHODS = {"PBE": ("0.55", f"PBE\n{ORB_PBE}"), "PBE0_four_centre": ("tab:orange", f"PBE0, four-centre integrals\n{ORB}"),
-           "PBE0_four_centre_ADMM": ("tab:blue", f"PBE0, four-centre integrals\n{ORB}, ADMM: {AUX}"), "PBE0_RI_RS": ("tab:red", f"PBE0, RI-RS (this pull request)\n{ORB}")}
-NOT_CALCULATED = {("Si110H90", "PBE0_four_centre"): "not calculated: 1.6 TB of integrals", ("Si244H144", "PBE0_four_centre"): "not calculated: more than 1.6 TB of integrals"}
+           "PBE0_four_centre_ADMM": ("tab:blue", f"PBE0, four-centre integrals\n{ORB}, ADMM: {AUX}"), "PBE0_RI_RS": ("tab:red", f"PBE0, RI-RS (this pull request)\n{ORB}"),
+           "PBE0_RI_RS_ADMM": ("tab:purple", f"PBE0, RI-RS (this pull request)\n{ORB}, ADMM: {AUX}")}
+NOT_CALCULATED = {("Si110H90", "PBE0_four_centre"): "Not calculated: 1.6 TB of integrals", ("Si244H144", "PBE0_four_centre"): "Not calculated: more than 1.6 TB of integrals",
+                  ("Si244H144", "PBE0_four_centre_ADMM"): "SCF 221.7 (40), TDDFT not calculated"}  # scf_env_do_scf 13300.5 s
 LINES = {"PBE0_four_centre": (4.0, "-"), "PBE0_four_centre_ADMM": (2.2, "-"), "PBE0_RI_RS": (1.3, "--")}
+WHITE = dict(facecolor="white", edgecolor="none", pad=0.6)  # the grid does not go through the text
 FRAME = dict(frameon=True, fancybox=False, edgecolor="black", facecolor="white", framealpha=1)
 def read(system, method):
     """Run time of the TDDFT part (s), largest memory of one MPI process (GiB), states (eV, oscillator strength), iterations,
@@ -36,9 +40,9 @@ def spectra(ax, system, title, window, suffix):
     if y:
         n = exponent(max(v.max() for v in y.values()))
         for m, v in y.items(): ax.plot(w, v / 10.0**n, color=METHODS[m][0], lw=LINES[m][0], ls=LINES[m][1], label=METHODS[m][1])
-        top = 1.25 * max(v.max() for v in y.values()) / 10.0**n; ax.set_ylim(0, top); ax.yaxis.set_major_locator(MultipleLocator(max(1, step(top))))
+        top = (1.25 if "PBE0_four_centre" in y else 1.5) * max(v.max() for v in y.values()) / 10.0**n; ax.set_ylim(0, top); ax.yaxis.set_major_locator(MultipleLocator(max(1, step(top))))
         ax.set_ylabel("Oscillator strength\ndensity (" + (f"10$^{{{n}}}$ " if n else "") + "eV$^{-1}$)")
-    if "PBE0_four_centre" not in y: ax.text(0.97, 0.95, "four-centre without ADMM:\nnot calculated", transform=ax.transAxes, ha="right", va="top", fontsize=7, color="0.3")
+    if "PBE0_four_centre" not in y: ax.text(0.97, 0.95, "Four-centre without ADMM:\nnot calculated", transform=ax.transAxes, ha="right", va="top", fontsize=7, color="0.3", bbox=WHITE)
     ax.set(title=title, xlabel="Excitation energy (eV)", xlim=window); ax.xaxis.set_major_locator(MultipleLocator(1)); ax.xaxis.set_minor_locator(MultipleLocator(0.2))
 def run_times(ax, system, title, labels):
     """For every method three bars: SCF, TDDFT in the Tamm-Dancoff approximation, TDDFT with ABBA; the name is in the bar or, for a short bar, next to it."""
@@ -46,12 +50,12 @@ def run_times(ax, system, title, labels):
     top = 1.45 * max(t for p in r.values() for x in p if x for t in (x[0], x[4])) / 60
     for k, (m, (color, label)) in enumerate(METHODS.items()):
         tda, abba = r[m]
-        if not abba: ax.text(0.01 * top, k, NOT_CALCULATED.get((system, m), "not calculated"), va="center", fontsize=7, color="0.3"); continue
+        if not abba: ax.text(0.01 * top, k, NOT_CALCULATED.get((system, m), "Not calculated"), va="center", fontsize=7, color="0.3", bbox=WHITE); continue
         for name, seconds, n, dy in (("SCF", abba[4], abba[5], -0.27), ("TDA", tda[0], tda[3], 0.0), ("ABBA", abba[0], abba[3], 0.27)):
             t = seconds / 60; inside = t > 0.022 * top * len(name) + 0.03 * top; ax.barh(k + dy, t, 0.25, color=color)
             if inside: ax.text(0.012 * top, k + dy, name, va="center", fontsize=6.5, color="white" if color != "tab:orange" else "black")
-            ax.text(t + 0.012 * top, k + dy, ("" if inside else name + " ") + f"{t:.1f} ({n})", va="center", fontsize=6.5)
-    ax.set(title=title, xlabel="Run time (min)", xlim=(0, top), ylim=(3.5, -0.62)); ax.set_yticks(range(4), [l.replace(", ADMM: ", ",\nADMM: ") for _, l in METHODS.values()] if labels else [""] * 4, fontsize=7)
+            ax.text(t + 0.012 * top, k + dy, ("" if inside else name + " ") + f"{t:.1f} ({n})", va="center", fontsize=6.5, bbox=WHITE)
+    ax.set(title=title, xlabel="Run time (min)", xlim=(0, top), ylim=(len(METHODS) - 0.5, -0.62)); ax.set_yticks(range(len(METHODS)), [l.replace(", ADMM: ", ",\nADMM: ") for _, l in METHODS.values()] if labels else [""] * len(METHODS), fontsize=7)
     ax.xaxis.set_major_locator(MultipleLocator(max(1, step(top))))
 if __name__ == "__main__":
     fig = plt.figure(figsize=(7.2, 11.6)); top = fig.add_gridspec(2, 3, left=0.095, right=0.985, top=0.904, bottom=0.592, wspace=0.42, hspace=0.85); low = fig.add_gridspec(2, 2, left=0.315, right=0.985, top=0.49, bottom=0.04, wspace=0.08, hspace=0.32)
