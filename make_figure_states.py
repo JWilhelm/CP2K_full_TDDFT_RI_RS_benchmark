@@ -22,7 +22,7 @@ for x, equation, name in EQUATIONS:
         column[0].set_ylim(-18, 6); column[0].yaxis.set_major_locator(MultipleLocator(5)); column[1].set(xlabel="Excited state", xlim=(0.4, 10.6)); column[1].set_xticks(STATES)
         column[1].set_ylim(-25, 25); column[1].yaxis.set_major_locator(MultipleLocator(10))
     axes[0, 0].set_ylabel("Deviation of the\nexcitation energy (meV)"); axes[1, 0].set_ylabel("Relative deviation of the\noscillator strength $f$ (%)")
-    for ax in axes[1]: ax.text(0.5, 0.03, "Four-centre reference: $f$ > 10$^{-4}$", transform=ax.transAxes, ha="center", fontsize=9)
+    for ax in axes[1]: ax.text(0.5, 0.03, "Only states with $f$ > 10$^{-4}$ (four-centre)", transform=ax.transAxes, ha="center", fontsize=9)
     for ax, l in zip(axes.flat, "abcd"):
         ax.axhline(0, color="black", lw=0.8, zorder=1); ax.set_axisbelow(True); ax.grid(True, color="0.85", linewidth=0.5)
         ax.text(0.015, 0.96, f"({l})", transform=ax.transAxes, va="top", fontweight="bold", bbox=dict(facecolor="white", edgecolor="none", pad=1))
