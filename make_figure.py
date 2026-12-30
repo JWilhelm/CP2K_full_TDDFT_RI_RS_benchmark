@@ -47,7 +47,7 @@ def run_times(ax, system, title, labels):
     for k, (m, (color, label)) in enumerate(METHODS.items()):
         tda, abba = r[m]
         if not abba: ax.text(0.01 * top, k, NOT_CALCULATED.get((system, m), "not calculated"), va="center", fontsize=7, color="0.3"); continue
-        for name, seconds, n, dy in (("SCF", abba[4], abba[5], -0.27), ("Tamm-Dancoff", tda[0], tda[3], 0.0), ("ABBA", abba[0], abba[3], 0.27)):
+        for name, seconds, n, dy in (("SCF", abba[4], abba[5], -0.27), ("TDA", tda[0], tda[3], 0.0), ("ABBA", abba[0], abba[3], 0.27)):
             t = seconds / 60; inside = t > 0.022 * top * len(name) + 0.03 * top; ax.barh(k + dy, t, 0.25, color=color)
             if inside: ax.text(0.012 * top, k + dy, name, va="center", fontsize=6.5, color="white" if color != "tab:orange" else "black")
             ax.text(t + 0.012 * top, k + dy, ("" if inside else name + " ") + f"{t:.1f} ({n})", va="center", fontsize=6.5)
@@ -63,7 +63,7 @@ if __name__ == "__main__":
         x.text(0.03 if i < 6 else 0.98, 0.96, f"({l})", transform=x.transAxes, va="top", ha="left" if i < 6 else "right", fontweight="bold", bbox=dict(facecolor="white", edgecolor="none", pad=1))
     h, l = a[0].get_legend_handles_labels()
     fig.legend(h, l, loc="upper center", ncol=3, fontsize=7.5, columnspacing=1.4, handlelength=1.8, **FRAME)
-    for y, text in ((0.929, "Spectra, full TDDFT with the matrices A and B (ABBA), Gaussian broadening 0.1 eV"), (0.740, "Spectra, Tamm-Dancoff approximation, Gaussian broadening 0.1 eV"), (0.515, "Run times on one node: SCF and TDDFT for ten excited states (Tamm-Dancoff or ABBA);\nin brackets: number of SCF steps or TDDFT iterations")): fig.text(0.53, y, text, ha="center", fontweight="bold", fontsize=9)
+    for y, text in ((0.929, "Spectra, full TDDFT with the matrices A and B (ABBA), Gaussian broadening 0.1 eV"), (0.740, "Spectra, Tamm-Dancoff approximation (TDA), Gaussian broadening 0.1 eV"), (0.515, "Run times on one node: SCF and TDDFT for ten excited states (TDA or ABBA);\nin brackets: number of SCF steps or TDDFT iterations")): fig.text(0.53, y, text, ha="center", fontweight="bold", fontsize=9)
     fig.savefig("full_tddft_ri_rs.png", dpi=200)
     for s, *_ in SYSTEMS:
         for m in METHODS:

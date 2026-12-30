@@ -6,7 +6,7 @@ from matplotlib.ticker import MultipleLocator
 STATES = np.arange(1, 11)
 DARK = 1.0E-4  # states with a smaller oscillator strength are dark: no relative deviation
 EXACT = "PBE0_four_centre"
-EQUATIONS = (("", "ABBA", "states_deviation_abba"), ("_TDA", "Tamm-Dancoff approximation", "states_deviation_tamm_dancoff"))
+EQUATIONS = (("", "ABBA", "states_deviation_abba"), ("_TDA", "TDA", "states_deviation_tamm_dancoff"))
 runs = {(s, m, x): np.array(r[2][:10]) for s, *_ in SYSTEMS for m in LINES for x, *_ in EQUATIONS if (r := read(s, m + x))}
 for x, equation, name in EQUATIONS:
     fig, axes = plt.subplots(2, 2, figsize=(7.2, 4.8), sharex=True); fig.subplots_adjust(left=0.115, right=0.985, top=0.81, bottom=0.095, wspace=0.2, hspace=0.12)

@@ -8,7 +8,7 @@ Rubrene C₄₂H₂₈, Si₄₅H₅₆, Si₁₁₀H₉₀ and Si₂₄₄H₁�
 
 ![Spectra and run times](full_tddft_ri_rs.png)
 
-(a)-(f) Absorption spectra with PBE0: oscillator strengths broadened with Gaussians of 0.1 eV standard deviation. (g)-(j) Run times of the SCF (routine `scf_env_do_scf` in the timing report; with RI-RS it contains the preparation of the grid) and of the TDDFT part (routine `tddfpt`) in the Tamm-Dancoff approximation and with `ABBA`; in brackets the number of SCF steps or TDDFT iterations.
+(a)-(f) Absorption spectra with PBE0: oscillator strengths broadened with Gaussians of 0.1 eV standard deviation. (g)-(j) Run times of the SCF (routine `scf_env_do_scf` in the timing report; with RI-RS it contains the preparation of the grid) and of the TDDFT part (routine `tddfpt`) in the Tamm-Dancoff approximation (TDA) and with `ABBA`; in brackets the number of SCF steps or TDDFT iterations.
 
 - `large_systems/<system>/<method>`: full TDDFT; `large_systems/<system>/<method>_TDA`: Tamm-Dancoff approximation.
 - For Si₁₁₀H₉₀, the four-centre integrals without ADMM need about 1.6 TB of memory; the node has 240 GB.
